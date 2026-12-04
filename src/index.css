@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0616;
+    color: #f5eeff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* 80s Vaporwave CRT Scanline Overlays */
+.vapor-scanlines-global {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(11, 6, 22, 0.28) 3px,
+    rgba(11, 6, 22, 0.28) 4px
+  );
+}
+
+.vapor-scanlines-crt {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 2px,
+      rgba(8, 3, 18, 0.36) 2px,
+      rgba(8, 3, 18, 0.36) 4px
+    ),
+    radial-gradient(
+      circle at 50% 45%,
+      transparent 60%,
+      rgba(7, 3, 16, 0.55) 100%
+    );
+}
+
+/* Perspective vaporwave floor grid backdrop */
+.vapor-horizon-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 114, 182, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(192, 132, 252, 0.18) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(480px) rotateX(62deg) scale(1.6);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 35%, rgba(0, 0, 0, 0.9) 100%);
+}
+
+/* Custom range slider for synthwave volume deck */
+input[type="range"].vapor-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].vapor-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(192, 132, 252, 0.24);
+}
+
+input[type="range"].vapor-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ff3b9a;
+  border: 2px solid #fdf4ff;
+  margin-top: -5px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].vapor-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+input[type="range"].vapor-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(192, 132, 252, 0.24);
+}
+
+input[type="range"].vapor-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ff3b9a;
+  border: 2px solid #fdf4ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vapor-scanlines-global,
+  .vapor-scanlines-crt {
+    opacity: 0.4;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Vapor Invaders",
+  "description": "An 80s vaporwave Space Invaders arcade game paired with a live synthesized synthwave music player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
